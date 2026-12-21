@@ -7,6 +7,10 @@ function send(res,s,b,t='application/json; charset=utf-8'){res.writeHead(s,{'Con
 const json=(res,s,o)=>send(res,s,JSON.stringify(o));
 http.createServer(async(req,res)=>{
  const u=req.url.split('?')[0];
+ const EST={'/manifest.webmanifest':'application/manifest+json','/sw.js':'text/javascript','/icon-192.png':'image/png','/icon-512.png':'image/png'};
+ if(EST[u])return send(res,200,fs.readFileSync(path.join(__dirname,u.slice(1))),EST[u]);
+ if(u==='/privacidade')return send(res,200,fs.readFileSync(path.join(__dirname,'privacidade.html'),'utf8').replace('{{CONTATO}}',String(E.CONTATO||'').replace(/[<>&]/g,'')),'text/html; charset=utf-8');
+ if(u==='/.well-known/assetlinks.json')return send(res,200,E.ASSETLINKS||'[]');
  if(u==='/'&&req.method==='GET')return send(res,200,fs.readFileSync(path.join(__dirname,'index.html')),'text/html; charset=utf-8');
  if(u!=='/api/ia')return json(res,404,{});
  if(req.method==='GET')return json(res,200,{ok:!!E.GROQ_API_KEY});
