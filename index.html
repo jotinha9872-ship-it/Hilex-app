@@ -1,0 +1,443 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+#ob{position:fixed;inset:0;z-index:99;overflow:auto;padding:calc(32px + env(safe-area-inset-top,0px)) 16px 32px;background:var(--bg);color:var(--fg);animation:obIn .3s both}
+#ob .logo{display:block;width:64px;height:64px;margin:0 auto 8px}
+#ob .nome{text-align:center;font-size:24px;font-weight:700;letter-spacing:-.04em;margin:0 0 20px}
+#ob form{max-width:440px;margin:0 auto;padding:24px 22px;border-radius:18px;background:var(--bg2)}
+#ob .prog{height:4px;border-radius:9px;background:var(--line);margin-bottom:18px}
+#ob .prog i{display:block;height:100%;width:0;border-radius:9px;background:var(--blue);transition:width .3s}
+#ob [data-p]:not([hidden]){animation:obSlide .3s both}
+@keyframes obIn{from{opacity:0}}
+@keyframes obSlide{from{opacity:0;transform:translateX(16px)}}
+@media (prefers-reduced-motion:reduce){#ob,#ob *{animation:none!important;transition:none!important}}
+</style></head><body>
+<title>Hilex</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Hilex é um app de organização pessoal com assistente de IA: controle de gastos e receitas, agenda de compromissos e contas a pagar, metas de economia e um chat que registra tudo por texto. Visual minimalista em preto e branco com botões azuis, no estilo de sites da Apple. Também conhecido como app de finanças pessoais, planner financeiro, organizador de rotina.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: cabeçalho fino translúcido, conteúdo central em cartões cinza-claro, navegação inferior no celular. */
+:root{
+  --bg:#ffffff; --bg2:#f5f5f7; --fg:#1d1d1f; --fg2:#6e6e73; --line:#d2d2d7;
+  --blue:#0071e3; --blue-h:#0077ed; --link:#0066cc; --good:#248a3d; --bad:#d70015; --bar:#0071e3;
+  --blur:rgba(255,255,255,.78);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --bg2:#1c1c1e; --fg:#f5f5f7; --fg2:#a1a1a6; --line:#38383a;
+  --link:#2997ff; --good:#30d158; --bad:#ff453a; --blur:rgba(0,0,0,.72); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --bg2:#1c1c1e; --fg:#f5f5f7; --fg2:#a1a1a6; --line:#38383a;
+  --link:#2997ff; --good:#30d158; --bad:#ff453a; --blur:rgba(0,0,0,.72); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--blur);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.wrap{max-width:980px;margin:0 auto;min-width:0}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 calc(50% - 50vw);padding:0 max(16px,env(safe-area-inset-left,0px));background:var(--blur);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:980px;margin:0 auto;height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:20px;letter-spacing:-.04em}
+.brand svg{width:26px;height:26px;flex:none}
+.dnav{display:none;gap:4px}
+.dnav a,.bnav a{color:var(--fg2);text-decoration:none;font-size:14px;font-weight:500;padding:6px 12px;border-radius:980px}
+.dnav a[aria-current="page"]{color:var(--fg);background:var(--bg2)}
+.dnav a:hover{color:var(--fg)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:var(--blur);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:4px 8px;border-radius:10px;flex:1;min-width:0}
+.bnav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bnav a[aria-current="page"]{color:var(--blue)}
+@media(min-width:760px){.dnav{display:flex}.bnav{display:none}body{padding-block:0 64px}}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:700;margin:40px 0 6px;text-wrap:balance}
+h2{font-size:21px;letter-spacing:-.015em;font-weight:600;margin:0 0 12px}
+.sub{color:var(--fg2);font-size:17px;margin:0 0 28px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--bg2);border-radius:20px;padding:22px;min-width:0}
+.card.wide{grid-column:1/-1}
+.lbl{font-size:13px;font-weight:600;color:var(--fg2);letter-spacing:.01em;margin:0 0 6px}
+.big{font-size:clamp(34px,7vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.08;font-variant-numeric:tabular-nums}
+.mid{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pos{color:var(--good)}.neg{color:var(--bad)}.muted{color:var(--fg2)}
+.btn{appearance:none;border:0;background:var(--blue);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:10px 20px;border-radius:980px;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--blue-h)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--link);padding:10px 4px}
+.btn.ghost:hover{text-decoration:underline;background:transparent}
+.btn.sm{padding:6px 14px;font-size:14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.25)}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));align-items:end}
+.form label{font-size:12px;font-weight:600;color:var(--fg2);display:grid;gap:5px}
+.form .full{grid-column:1/-1}
+.seg{display:inline-flex;background:var(--bg);border-radius:980px;padding:3px;gap:2px;border:1px solid var(--line)}
+.seg button{appearance:none;border:0;background:transparent;color:var(--fg2);font:inherit;font-size:14px;font-weight:500;padding:6px 16px;border-radius:980px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);min-width:0}
+.row:first-child{border-top:0}
+.row .main{flex:1;min-width:0}
+.row .t{font-weight:500;overflow-wrap:anywhere}
+.row .s{font-size:13px;color:var(--fg2)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.x{appearance:none;border:0;background:transparent;color:var(--fg2);font-size:20px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px}
+.x:hover{color:var(--bad)}
+.chk{appearance:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;flex:none;display:grid;place-items:center;padding:0;color:#fff}
+.chk[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.chk svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.chk[aria-pressed="true"] svg{opacity:1}
+.done .t{text-decoration:line-through;color:var(--fg2)}
+.bar{display:grid;grid-template-columns:minmax(80px,120px) 1fr auto;gap:12px;align-items:center;font-size:14px;margin:10px 0}
+.track{height:8px;background:var(--bg);border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--bar);border-radius:8px}
+.day{font-size:13px;font-weight:600;color:var(--fg2);margin:20px 0 4px;text-transform:capitalize}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:980px;background:var(--bg);color:var(--fg2);border:1px solid var(--line)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--bg2);border-radius:14px;padding:10px 16px;font-size:14px;color:var(--fg2);margin-top:20px}
+.gmoney{display:flex;gap:8px;margin-top:14px}
+.gmoney input{flex:1}
+/* assistente */
+.chat{display:flex;flex-direction:column;gap:12px;min-height:320px;padding:4px 0 8px}
+.msg{max-width:min(560px,88%);padding:11px 16px;border-radius:20px;overflow-wrap:anywhere;font-size:16px}
+.msg.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:var(--bg2);border-bottom-left-radius:6px}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+.msg ul{margin:4px 0 8px;padding-left:20px}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--fg2);animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
+.composer{display:flex;gap:10px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:14px;padding:7px 14px;border-radius:980px;cursor:pointer}
+.chip:hover{border-color:var(--blue);color:var(--link)}
+.empty{color:var(--fg2);padding:8px 0}
+.insight{font-size:16px;animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+/* movimento */
+.btn{transition:background .15s,transform .12s}
+.btn:active{transform:scale(.96)}
+.chip{transition:border-color .15s,color .15s,transform .12s}
+.chip:active{transform:scale(.96)}
+.card{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.card:hover{transform:translateY(-2px)}}
+.chk{transition:background .2s,border-color .2s}
+.chk svg{transition:opacity .2s}
+.chk.pulse{animation:pulse .35s ease-out}
+@keyframes pulse{0%{transform:scale(1)}45%{transform:scale(1.25)}100%{transform:scale(1)}}
+.row .t{transition:color .2s}
+.row.done .s .neg{display:none}
+.out{opacity:0;transform:translateX(14px);transition:opacity .2s,transform .2s}
+.enter h1,.enter .sub{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards}
+.enter .sub{animation-delay:.05s}
+.enter .card,.enter .banner{animation:rise .6s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.enter .grid>:nth-child(2),.enter>.card+.card{animation-delay:.2s}
+.enter .grid>:nth-child(3){animation-delay:.28s}
+.enter .grid>:nth-child(4){animation-delay:.36s}
+.enter .banner{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.enter .track i{transform-origin:left;animation:grow .9s .3s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.msg.pop{animation:pop .3s cubic-bezier(.2,.7,.2,1) backwards}
+.msg.u.pop{transform-origin:100% 100%}
+.msg.a.pop{transform-origin:0 100%}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}
+.fresh{border-radius:10px;animation:fresh 1.5s ease-out}
+@keyframes fresh{0%{background:rgba(0,113,227,.2);transform:translateY(-8px);opacity:0}20%{opacity:1;transform:none}100%{background:transparent}}
+/* bancos */
+a.btn{display:inline-block;text-decoration:none}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.bgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.bk{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;min-width:0;transition:border-color .15s,transform .12s}
+.bk:hover:not(:disabled){border-color:var(--blue)}
+.bk:active:not(:disabled){transform:scale(.97)}
+.bk:disabled{opacity:.5;cursor:default}
+.note{background:var(--bg2);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--fg2)}
+.note strong{color:var(--fg)}
+.tick{display:grid;place-items:center;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="in"><span class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#0071e3"/><g stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"><path d="M38 32V88"/><path d="M82 32V88"/><path d="M38 70L82 50"/></g></svg>Hilex</span><nav class="dnav" id="dnav" aria-label="Seções"></nav></div></header>
+<nav class="bnav" id="bnav" aria-label="Seções"></nav>
+<main class="wrap" id="app"></main>
+
+<script>
+(function(){
+var KEY='lume-v1';
+var NAV=[
+ ['inicio','Início','<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'],
+ ['financas','Finanças','<path d="M3 7h18v12H3z M3 11h18 M16 15h2"/>'],
+ ['assistente','Assistente','<path d="M12 2C13 8 16 11 22 12C16 13 13 16 12 22C11 16 8 13 2 12C8 11 11 8 12 2Z"/>'],
+ ['agenda','Agenda','<path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/>'],
+ ['metas','Metas','<path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 8a4 4 0 100 8 4 4 0 000-8z"/>']];
+var CATS=['Moradia','Mercado','Alimentação','Transporte','Saúde','Lazer','Renda','Outros'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function today(){return iso(new Date())}
+function off(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function brl(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function fdate(s){return new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function seed(){return{demo:true,banks:[],
+ tx:[
+  {id:uid(),d:off(-15),t:'Salário',v:5200,k:'in',c:'Renda'},
+  {id:uid(),d:off(-14),t:'Aluguel',v:1450,k:'out',c:'Moradia'},
+  {id:uid(),d:off(-12),t:'Internet',v:119.9,k:'out',c:'Moradia'},
+  {id:uid(),d:off(-9),t:'Mercado do mês',v:312.4,k:'out',c:'Mercado'},
+  {id:uid(),d:off(-8),t:'Gasolina',v:220,k:'out',c:'Transporte'},
+  {id:uid(),d:off(-6),t:'Restaurante',v:132,k:'out',c:'Alimentação'},
+  {id:uid(),d:off(-5),t:'Cinema',v:64,k:'out',c:'Lazer'},
+  {id:uid(),d:off(-4),t:'Farmácia',v:74.5,k:'out',c:'Saúde'},
+  {id:uid(),d:off(-3),t:'Mercado',v:187.9,k:'out',c:'Mercado'},
+  {id:uid(),d:off(-2),t:'iFood',v:58.9,k:'out',c:'Alimentação'},
+  {id:uid(),d:off(-1),t:'Uber',v:46.8,k:'out',c:'Transporte'}],
+ ev:[
+  {id:uid(),d:off(1),h:'10:00',t:'Reunião de alinhamento',k:'compromisso',v:0,done:false},
+  {id:uid(),d:off(2),h:'',t:'Conta de luz',k:'conta',v:214.8,done:false},
+  {id:uid(),d:off(3),h:'15:00',t:'Dentista',k:'compromisso',v:0,done:false},
+  {id:uid(),d:off(6),h:'',t:'Fatura do cartão',k:'conta',v:1240,done:false},
+  {id:uid(),d:off(8),h:'20:00',t:'Aniversário da Ana',k:'compromisso',v:0,done:false}],
+ goals:[
+  {id:uid(),n:'Viagem para Florianópolis',target:4500,saved:1800},
+  {id:uid(),n:'Reserva de emergência',target:15000,saved:6200}]}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.tx&&o.ev&&o.goals){o.banks=o.banks||[];return o}}}catch(e){}return seed()}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function summary(){
+ var m=today().slice(0,7),inc=0,out=0,cats={};
+ S.tx.forEach(function(x){if(x.d.slice(0,7)!==m)return;if(x.k==='in')inc+=x.v;else{out+=x.v;cats[x.c]=(cats[x.c]||0)+x.v}});
+ return{inc:inc,out:out,bal:inc-out,cats:cats}}
+function upcoming(n){return S.ev.filter(function(e){return !e.done}).sort(function(a,b){return (a.d+a.h).localeCompare(b.d+b.h)}).slice(0,n)}
+function ctx(){
+ var m=summary(),t=today();
+ var cats=Object.keys(m.cats).sort(function(a,b){return m.cats[b]-m.cats[a]}).map(function(c){return c+': '+brl(m.cats[c])}).join('; ')||'nenhum gasto';
+ var up=upcoming(12).map(function(e){return e.d+(e.h?' '+e.h:'')+' · '+e.t+' ('+e.k+(e.v?', '+brl(e.v):'')+')'}).join('\n')||'nada';
+ var g=S.goals.map(function(x){return x.n+': '+brl(x.saved)+' de '+brl(x.target)}).join('\n')||'nenhuma';
+ var tx=S.tx.slice().sort(function(a,b){return b.d.localeCompare(a.d)}).slice(0,15).map(function(x){return x.d+' · '+x.t+' · '+(x.k==='in'?'+':'-')+brl(x.v)+' · '+x.c}).join('\n')||'nenhuma';
+ return'Data de hoje: '+t+' ('+new Date(t+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long'})+').\nMês atual: entradas '+brl(m.inc)+', saídas '+brl(m.out)+', saldo do mês '+brl(m.bal)+'. Saldo atual em conta: '+brl(saldo())+'.\nGastos por categoria: '+cats+'.\nPróximos compromissos e contas:\n'+up+'\nMetas:\n'+g+'\nContas bancárias conectadas: '+(S.banks.map(function(b){return b.name+' (saldo '+brl(b.bal)+')'}).join(', ')||'nenhuma')+'\nÚltimas transações:\n'+tx}
+
+/* ---------- assistente ---------- */
+var SAMPLE=null,SAMPLE_STATE='loading';
+var chat=[],busy=false,insight='',insightBusy=false,drawn=0,fresh='';
+var SYS='Você é o assistente do Hilex, um app de finanças e rotina pessoal. Responda sempre em português do Brasil, de forma curta, direta e gentil, sem enrolação e sem emojis em excesso. Use apenas os dados fornecidos abaixo; nunca invente valores. Quando a pessoa pedir para registrar um gasto, receita, compromisso, conta ou meta, use as ferramentas disponíveis e confirme em uma frase o que foi feito. Se faltar informação essencial (como o valor), pergunte. Datas relativas ("amanhã", "dia 28") devem ser convertidas para AAAA-MM-DD com base na data de hoje. Você dá orientação geral de organização financeira, não consultoria de investimentos.';
+function tools(){return[
+ {name:'add_transaction',description:'Registra um gasto (saida) ou uma receita (entrada).',inputSchema:{type:'object',properties:{description:{type:'string'},amount:{type:'number',description:'valor positivo em reais'},type:{type:'string',enum:['saida','entrada']},category:{type:'string',enum:CATS},date:{type:'string',description:'AAAA-MM-DD, padrão hoje'}},required:['description','amount','type','category']},
+  execute:function(i){var v=Number(i.amount);if(!(v>0))throw new Error('valor inválido');S.tx.push({id:uid(),d:/^\d{4}-\d{2}-\d{2}$/.test(i.date||'')?i.date:today(),t:String(i.description).slice(0,80),v:v,k:i.type==='entrada'?'in':'out',c:CATS.indexOf(i.category)>=0?i.category:'Outros'});S.demo=S.demo;save();return'Registrado: '+i.description+' '+brl(v)}},
+ {name:'add_event',description:'Cria um compromisso ou uma conta a pagar na agenda.',inputSchema:{type:'object',properties:{title:{type:'string'},date:{type:'string',description:'AAAA-MM-DD'},time:{type:'string',description:'HH:MM, opcional'},kind:{type:'string',enum:['compromisso','conta']},amount:{type:'number',description:'valor, só para contas'}},required:['title','date','kind']},
+  execute:function(i){if(!/^\d{4}-\d{2}-\d{2}$/.test(i.date||''))throw new Error('data inválida');S.ev.push({id:uid(),d:i.date,h:/^\d{2}:\d{2}$/.test(i.time||'')?i.time:'',t:String(i.title).slice(0,80),k:i.kind==='conta'?'conta':'compromisso',v:Number(i.amount)||0,done:false});save();return'Agendado: '+i.title+' em '+i.date}},
+ {name:'add_goal',description:'Cria uma meta de economia.',inputSchema:{type:'object',properties:{name:{type:'string'},target:{type:'number'},saved:{type:'number',description:'já guardado, opcional'}},required:['name','target']},
+  execute:function(i){if(!(Number(i.target)>0))throw new Error('valor inválido');S.goals.push({id:uid(),n:String(i.name).slice(0,60),target:Number(i.target),saved:Number(i.saved)||0});save();return'Meta criada: '+i.name}},
+ {name:'add_to_goal',description:'Adiciona dinheiro a uma meta existente, pelo nome.',inputSchema:{type:'object',properties:{name:{type:'string'},amount:{type:'number'}},required:['name','amount']},
+  execute:function(i){var n=String(i.name).toLowerCase();var g=S.goals.filter(function(x){return x.n.toLowerCase().indexOf(n)>=0||n.indexOf(x.n.toLowerCase())>=0})[0];if(!g)throw new Error('meta não encontrada');g.saved+=Number(i.amount)||0;save();return'Adicionado '+brl(i.amount)+' em '+g.n}}
+]}
+async function iaServidor(hist,o){
+ var msgs=hist.slice(-7),tools=o.tools&&o.tools.map(function(t){return{type:'function',function:{name:t.name,description:t.description,parameters:t.inputSchema}}});
+ for(var i=0;i<4;i++){
+  var r=await fetch('/api/ia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,tools:tools})});
+  if(!r.ok)throw{code:r.status===429?'rate_limited':'erro'};
+  var m=await r.json();
+  if(!m.tool_calls){if(o.onText)o.onText({text:m.content||''});return{text:m.content}}
+  msgs.push({role:'assistant',content:m.content||'',tool_calls:m.tool_calls});
+  for(var c of m.tool_calls){var res;try{res=await o.tools.find(function(t){return t.name===c.function.name}).execute(JSON.parse(c.function.arguments))}catch(e){res='Erro: '+e.message}
+   msgs.push({role:'tool',tool_call_id:c.id,content:String(res)})}
+  save();rerender()}
+ return{text:'Pronto.'}}
+function initSample(){
+ try{if(window.claude&&window.claude.use){window.claude.use('sample').then(function(s){SAMPLE=s;SAMPLE_STATE=s?'ok':'off';rerender()},function(){SAMPLE_STATE='off';rerender()});return}}catch(e){}
+ SAMPLE_STATE='off';if(window.fetch)fetch('/api/ia').then(function(r){return r.json()}).then(function(j){if(j.ok){SAMPLE=iaServidor;SAMPLE_STATE='ok';rerender()}}).catch(function(){})}
+function errText(e){if(e&&e.code==='not_granted')return'Para usar o assistente, permita o acesso quando o aviso aparecer e tente de novo.';if(e&&e.code==='rate_limited')return'Muitas mensagens em pouco tempo. Aguarde um instante e tente de novo.';return'Não consegui responder agora. Tente de novo em instantes.'}
+async function send(text){
+ text=(text||'').trim();if(!text||busy||!SAMPLE)return;
+ busy=true;chat.push({role:'user',content:text});chat.push({role:'assistant',content:''});drawMsgs();setBusy();
+ var hist=chat.slice(0,-1).map(function(m){return{role:m.role,content:m.content}});
+ hist[hist.length-1]={role:'user',content:SYS+'\n\n--- DADOS ATUAIS DA PESSOA ---\n'+ctx()+'\n--- FIM DOS DADOS ---\n\nMensagem: '+text};
+ try{
+  var r=await SAMPLE(hist,{tools:tools(),cache:false,modelTier:'default',onText:function(o){chat[chat.length-1].content=o.text;drawMsgs()}});
+  chat[chat.length-1].content=(r&&r.text)||'Pronto.';
+ }catch(e){chat[chat.length-1].content=errText(e)}
+ busy=false;drawMsgs();setBusy();
+}
+async function analyze(){
+ if(!SAMPLE||insightBusy)return;insightBusy=true;insight='';rerender();
+ try{var r=await SAMPLE(SYS+'\n\n--- DADOS ATUAIS DA PESSOA ---\n'+ctx()+'\n--- FIM DOS DADOS ---\n\nFaça uma análise curta do mês: 3 observações objetivas em lista com "- ", citando valores reais dos dados, e uma sugestão prática no final. Máximo de 90 palavras.',{cache:false,modelTier:'default'});insight=r.text}
+ catch(e){insight=errText(e)}
+ insightBusy=false;rerender()}
+function md(t){
+ var lines=esc(t).split('\n'),out='',inl=false;
+ lines.forEach(function(l){
+  var b=l.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  if(/^\s*[-•*] /.test(l)){if(!inl){out+='<ul>';inl=true}out+='<li>'+b.replace(/^\s*[-•*] /,'')+'</li>'}
+  else{if(inl){out+='</ul>';inl=false}if(l.trim())out+='<p>'+b+'</p>'}});
+ if(inl)out+='</ul>';return out}
+
+/* ---------- views ---------- */
+function banner(){return S.demo?'<div class="banner"><span>Você está vendo dados de exemplo.</span><button class="btn ghost" data-act="clear">Começar do zero</button></div>':''}
+function vHome(){
+ var m=summary(),h=new Date().getHours(),g=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',up=upcoming(5);
+ var ups=up.length?'<ul class="list">'+up.map(function(e){return'<li class="row"><div class="main"><div class="t">'+esc(e.t)+'</div><div class="s">'+fdate(e.d)+(e.h?' · '+e.h:'')+'</div></div>'+(e.v?'<div class="v">'+brl(e.v)+'</div>':'<span class="pill">'+e.k+'</span>')+'</li>'}).join('')+'</ul>':'<p class="empty">Nada marcado. Adicione na Agenda ou peça ao assistente.</p>';
+ var gl=S.goals.length?S.goals.slice(0,3).map(function(x){var p=Math.min(100,x.saved/x.target*100);return'<div class="bar" style="grid-template-columns:1fr auto"><span>'+esc(x.n)+'</span><span class="muted">'+Math.round(p)+'%</span></div><div class="track"><i style="width:'+p+'%"></i></div>'}).join(''):'<p class="empty">Crie sua primeira meta na aba Metas.</p>';
+ var ins=!SAMPLE?'<p class="muted">O assistente não está disponível nesta visualização.</p>':insightBusy?'<span class="dots"><i></i><i></i><i></i></span>':insight?'<div class="insight">'+md(insight)+'</div><p style="margin:12px 0 0"><button class="btn ghost" data-act="analyze">Analisar de novo</button></p>':'<p class="muted" style="margin:0 0 14px">Veja onde seu dinheiro foi neste mês e o que dá para ajustar.</p><button class="btn" data-act="analyze">Analisar meu mês</button>';
+ return'<h1>'+g+'.</h1><p class="sub">'+fdate(today())+'</p>'
+ +'<div class="grid"><div class="card wide"><p class="lbl">Saldo atual</p><div class="big '+(saldo()<0?'neg':'')+'" data-n="'+saldo()+'">'+brl(saldo())+'</div><p class="muted" style="margin:8px 0 0"><span class="pos">'+brl(m.inc)+'</span> de entradas · <span>'+brl(m.out)+'</span> de saídas</p></div>'
+ +'<div class="card"><h2>Próximos dias</h2>'+ups+'</div>'
+ +'<div class="card"><h2>Metas</h2>'+gl+'</div>'
+ +'<div class="card wide"><h2>Resumo do assistente</h2>'+ins+'</div></div>'+banner()+'<p style="text-align:center;margin:24px 0 0"><button class="btn ghost" data-act="refazer">Refazer configuração inicial</button></p>'}
+function vFin(){
+ var m=summary(),cs=Object.keys(m.cats).sort(function(a,b){return m.cats[b]-m.cats[a]}),max=cs.length?m.cats[cs[0]]:1;
+ var bars=cs.length?cs.map(function(c){return'<div class="bar"><span>'+esc(c)+'</span><div class="track"><i style="width:'+(m.cats[c]/max*100)+'%"></i></div><span class="v">'+brl(m.cats[c])+'</span></div>'}).join(''):'<p class="empty">Sem saídas neste mês ainda.</p>';
+ var tx=S.tx.slice().sort(function(a,b){return b.d.localeCompare(a.d)}).slice(0,40);
+ var list=tx.length?'<ul class="list">'+tx.map(function(x){return'<li class="row'+(x.id===fresh?' fresh':'')+'"><div class="main"><div class="t">'+esc(x.t)+'</div><div class="s">'+esc(x.c)+(x.b?' · '+esc(bankName(x.b)):'')+' · '+new Date(x.d+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'})+'</div></div><div class="v '+(x.k==='in'?'pos':'')+'">'+(x.k==='in'?'+':'−')+brl(x.v)+'</div><button class="x" data-act="deltx" data-id="'+x.id+'" aria-label="Apagar '+esc(x.t)+'">×</button></li>'}).join('')+'</ul>':'<p class="empty">Nenhuma transação ainda.</p>';
+ return'<h1>Finanças</h1><p class="sub">Tudo que entrou e saiu, em um só lugar.</p>'
+ +'<div class="grid"><div class="card"><p class="lbl">Entradas</p><div class="mid pos" data-n="'+m.inc+'">'+brl(m.inc)+'</div></div><div class="card"><p class="lbl">Saídas</p><div class="mid" data-n="'+m.out+'">'+brl(m.out)+'</div></div><div class="card"><p class="lbl">Saldo</p><div class="mid '+(m.bal<0?'neg':'')+'" data-n="'+m.bal+'">'+brl(m.bal)+'</div></div></div>'
+ +'<div class="grid" style="margin-top:14px"><div class="card wide"><h2>Nova transação</h2><form class="form" id="f-tx"><div class="full"><div class="seg" role="group" aria-label="Tipo"><button type="button" data-act="kind" data-k="out" aria-pressed="'+(kind==='out')+'">Saída</button><button type="button" data-act="kind" data-k="in" aria-pressed="'+(kind==='in')+'">Entrada</button></div></div>'
+ +'<label>Descrição<input id="tx-t" required maxlength="80" placeholder="Ex.: Mercado"></label><label>Valor (R$)<input id="tx-v" required inputmode="decimal" placeholder="0,00"></label><label>Categoria<select id="tx-c">'+CATS.map(function(c){return'<option'+(c==='Outros'?'':'')+'>'+c+'</option>'}).join('')+'</select></label><label>Data<input id="tx-d" type="date" value="'+today()+'"></label><button class="btn" type="submit">Adicionar</button></form></div>'
+ +'<div class="card"><h2>Gastos por categoria</h2>'+bars+'</div><div class="card"><h2>Movimentações</h2>'+list+'</div></div>'+banner()}
+var kind='out';
+function vAgenda(){
+ var ev=S.ev.slice().sort(function(a,b){return (a.d+a.h).localeCompare(b.d+b.h)});
+ var t=today(),groups={},order=[];
+ ev.forEach(function(e){if(!groups[e.d]){groups[e.d]=[];order.push(e.d)}groups[e.d].push(e)});
+ var body=order.length?order.map(function(d){return'<div class="day">'+fdate(d)+(d===t?' · hoje':'')+'</div><ul class="list">'+groups[d].map(function(e){var late=!e.done&&e.d<t;return'<li class="row '+(e.done?'done':'')+(e.id===fresh?' fresh':'')+'"><button class="chk" data-act="toggle" data-id="'+e.id+'" aria-pressed="'+e.done+'" aria-label="Concluir '+esc(e.t)+'"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><div class="main"><div class="t">'+esc(e.t)+'</div><div class="s">'+(e.h?e.h+' · ':'')+e.k+(late?' · <span class="neg">atrasado</span>':'')+'</div></div>'+(e.v?'<div class="v">'+brl(e.v)+'</div>':'')+'<button class="x" data-act="delev" data-id="'+e.id+'" aria-label="Apagar '+esc(e.t)+'">×</button></li>'}).join('')+'</ul>'}).join(''):'<p class="empty">Agenda vazia.</p>';
+ return'<h1>Agenda</h1><p class="sub">Compromissos e contas a pagar, juntos.</p>'
+ +'<div class="card"><h2>Novo item</h2><form class="form" id="f-ev"><label>Título<input id="ev-t" required maxlength="80" placeholder="Ex.: Conta de água"></label><label>Data<input id="ev-d" type="date" required value="'+today()+'"></label><label>Hora<input id="ev-h" type="time"></label><label>Tipo<select id="ev-k"><option value="compromisso">Compromisso</option><option value="conta">Conta a pagar</option></select></label><label>Valor (R$)<input id="ev-v" inputmode="decimal" placeholder="opcional"></label><button class="btn" type="submit">Adicionar</button></form></div>'
+ +'<div class="card" style="margin-top:14px">'+body+'</div>'+banner()}
+function vGoals(){
+ var cards=S.goals.length?S.goals.map(function(x){var p=Math.min(100,x.saved/x.target*100);return'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h2 style="margin:0">'+esc(x.n)+'</h2><button class="x" data-act="delgoal" data-id="'+x.id+'" aria-label="Apagar meta '+esc(x.n)+'">×</button></div><div class="mid" style="margin:10px 0 2px">'+brl(x.saved)+'</div><p class="muted" style="margin:0 0 12px">de '+brl(x.target)+' · falta '+brl(Math.max(0,x.target-x.saved))+'</p><div class="track"><i style="width:'+p+'%"></i></div><form class="gmoney" data-goal="'+x.id+'"><input inputmode="decimal" placeholder="Guardar quanto?" aria-label="Valor a guardar em '+esc(x.n)+'" required><button class="btn sm" type="submit">Guardar</button></form></div>'}).join(''):'<div class="card wide"><p class="empty">Nenhuma meta ainda.</p></div>';
+ return'<h1>Metas</h1><p class="sub">Guarde para o que importa.</p><div class="grid">'+cards+'</div>'
+ +'<div class="card" style="margin-top:14px"><h2>Nova meta</h2><form class="form" id="f-goal"><label>Nome<input id="g-n" required maxlength="60" placeholder="Ex.: Notebook novo"></label><label>Valor da meta (R$)<input id="g-t" required inputmode="decimal" placeholder="0,00"></label><label>Já guardado (R$)<input id="g-s" inputmode="decimal" placeholder="0,00"></label><button class="btn" type="submit">Criar meta</button></form></div>'+banner()}
+function vChat(){
+ var off=SAMPLE_STATE==='off';
+ var chips=['Gastei 60 no mercado hoje','Dentista dia 28 às 15h','Quanto gastei com alimentação?','Posso comprar um tênis de R$ 400?'];
+ return'<h1>Assistente</h1><p class="sub">Escreva do seu jeito. Eu registro, organizo e respondo.</p>'
+ +'<div class="card"><div class="chips">'+chips.map(function(c){return'<button class="chip" data-act="chip" data-t="'+esc(c)+'"'+(off?' disabled':'')+'>'+esc(c)+'</button>'}).join('')+'</div>'
+ +(off?'<p class="muted" style="margin:0 0 12px">O assistente só funciona quando a página é aberta pelo Claude. O resto do app funciona normalmente.</p>':'')
+ +'<div class="chat" id="msgs" aria-live="polite"></div>'
+ +'<form class="composer" id="f-chat"><input id="chat-in" autocomplete="off" placeholder="'+(off?'Assistente indisponível aqui':'Ex.: recebi 300 de freela hoje')+'" aria-label="Mensagem para o assistente"'+(off?' disabled':'')+'><button class="btn" type="submit" id="chat-btn"'+(off?' disabled':'')+'>Enviar</button></form></div>'}
+function drawMsgs(){
+ var el=document.getElementById('msgs');if(!el)return;
+ if(!chat.length){el.innerHTML='<div class="msg a"><p>Oi! Posso registrar gastos e compromissos, mostrar para onde seu dinheiro foi e ajudar a decidir uma compra. É só escrever.</p></div>';return}
+ el.innerHTML=chat.map(function(m,i){
+  return'<div class="msg '+(m.role==='user'?'u':'a')+(i>=drawn?' pop':'')+'">'+(m.role==='user'?esc(m.content):(m.content?md(m.content):'<span class="dots"><i></i><i></i><i></i></span>'))+'</div>'}).join('');
+ drawn=chat.length}
+function setBusy(){var b=document.getElementById('chat-btn');if(b)b.disabled=busy||!SAMPLE}
+
+/* ---------- shell ---------- */
+function route(){var h=(location.hash||'').replace('#','');return (NAV.some(function(n){return n[0]===h}))?h:'inicio'}
+function renderNav(){
+ var r=route();if(r==='bancos')r='financas';
+ document.getElementById('dnav').innerHTML=NAV.map(function(n){return'<a href="#'+n[0]+'"'+(n[0]===r?' aria-current="page"':'')+'>'+n[1]+'</a>'}).join('');
+ document.getElementById('bnav').innerHTML=NAV.map(function(n){return'<a href="#'+n[0]+'"'+(n[0]===r?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg>'+n[1]+'</a>'}).join('')}
+function rerender(anim){
+ var r=route(),app=document.getElementById('app');
+ renderNav();
+ var f={inicio:vHome,financas:vFin,agenda:vAgenda,metas:vGoals,assistente:vChat,bancos:vBanks}[r];
+ app.classList.toggle('enter',anim===true);
+ app.innerHTML=f();
+ if(r==='assistente'){drawn=chat.length;drawMsgs();setBusy()}
+ if(anim===true)countUp()}
+function num(s){s=String(s||'').trim().replace(/\s/g,'').replace(/^R\$/,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');var n=parseFloat(s);return isFinite(n)?n:NaN}
+
+/* ---------- bancos (simulado) ---------- */
+var BANKS=[{id:'nubank',n:'Nubank'},{id:'itau',n:'Itaú'},{id:'bradesco',n:'Bradesco'},{id:'bb',n:'Banco do Brasil'},{id:'santander',n:'Santander'},{id:'inter',n:'Inter'},{id:'c6',n:'C6 Bank'},{id:'caixa',n:'Caixa'}];
+var MERCH=[['Uber','Transporte',12,52],['iFood','Alimentação',24,96],['Mercado','Mercado',60,340],['Netflix','Lazer',39.9,55.9],['Spotify','Lazer',21.9,21.9],['Posto Shell','Transporte',120,260],['Drogaria','Saúde',22,110],['Padaria','Alimentação',9,38],['Amazon','Outros',45,280],['Restaurante','Alimentação',48,150]];
+var TICK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="#0071e3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+var bk={step:'list'};
+function rnd(a,b){return Math.round((a+Math.random()*(b-a))*100)/100}
+function bankName(id){var f=S.banks.filter(function(b){return b.id===id})[0];if(f)return f.name;var g=BANKS.filter(function(b){return b.id===id})[0];return g?g.n:'Banco'}
+function simImport(bank,n,back){
+ var out=[];
+ for(var i=0;i<n;i++){var m=MERCH[Math.floor(Math.random()*MERCH.length)];out.push({id:uid(),d:off(-Math.floor(Math.random()*back)),t:m[0],v:rnd(m[2],m[3]),k:'out',c:m[1],b:bank})}
+ return out}
+function when(iso){return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function bankCard(){
+ if(!S.banks.length)return'<div class="card wide"><h2>Conecte seu banco</h2><p class="muted" style="margin:0 0 14px">Seus gastos entram sozinhos, sem digitar nada. Leva menos de um minuto.</p><a class="btn" href="#bancos">Conectar banco</a></div>';
+ var tot=S.banks.reduce(function(s,b){return s+b.bal},0);
+ return'<div class="card wide"><h2>Contas conectadas</h2><div class="mid" style="margin-bottom:6px">'+brl(tot)+'</div><ul class="list">'+S.banks.map(function(b){return'<li class="row"><div class="ico">'+esc(b.name.charAt(0))+'</div><div class="main"><div class="t">'+esc(b.name)+'</div><div class="s">Sincronizado em '+when(b.last)+'</div></div><div class="v">'+brl(b.bal)+'</div></li>'}).join('')+'</ul><p style="margin:10px 0 0"><a class="btn ghost" href="#bancos">Gerenciar bancos</a></p></div>'}
+function vBanks(){
+ var head='<h1>Conectar banco</h1><p class="sub">Traga suas contas e cartões para o Hilex e os lançamentos entram sozinhos.</p><div class="note" style="margin-bottom:14px"><strong>Modo demonstração.</strong> Esta conexão é simulada e cria lançamentos de exemplo. A conexão de verdade usa o Open Finance, por meio de uma instituição autorizada pelo Banco Central, e precisa de um servidor próprio.</div>';
+ var nm=bk.bank?bankName(bk.bank):'';
+ if(bk.step==='consent'){
+  var perms=['Saldo e dados da conta','Extrato dos últimos 90 dias','Fatura e limite do cartão'];
+  return head+'<div class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><div class="ico">'+esc(nm.charAt(0))+'</div><h2 style="margin:0">Autorizar acesso ao '+esc(nm)+'</h2></div><p class="muted" style="margin:0 0 6px">O Hilex vai poder ver:</p><ul class="list">'+perms.map(function(p){return'<li class="row"><span class="tick">'+TICK+'</span><div class="main">'+p+'</div></li>'}).join('')+'</ul><p class="muted" style="margin:14px 0 18px;font-size:14px">Só leitura: o Hilex não movimenta dinheiro nem faz pagamentos. O acesso vale por 12 meses e você pode desconectar quando quiser.</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-act="authorize">Autorizar e conectar</button><button class="btn ghost" data-act="bkback">Voltar</button></div></div>'}
+ if(bk.step==='connecting')return head+'<div class="card" style="text-align:center;padding:48px 22px"><span class="dots"><i></i><i></i><i></i></span><h2 style="margin:18px 0 4px">Conectando com o '+esc(nm)+'</h2><p class="muted" style="margin:0">Buscando saldo e lançamentos…</p></div>';
+ if(bk.step==='done')return head+'<div class="card" style="text-align:center;padding:40px 22px"><div class="mid">Conectado</div><p class="muted" style="margin:8px 0 20px">'+bk.count+' lançamentos de exemplo foram importados do '+esc(nm)+'.</p><button class="btn" data-act="bkdone">Ver finanças</button></div>';
+ var have={};S.banks.forEach(function(b){have[b.id]=1});
+ var conn=S.banks.length?'<div class="card" style="margin-bottom:14px"><h2>Contas conectadas</h2><ul class="list">'+S.banks.map(function(b){return'<li class="row"><div class="ico">'+esc(b.name.charAt(0))+'</div><div class="main"><div class="t">'+esc(b.name)+'</div><div class="s">Sincronizado em '+when(b.last)+' · '+brl(b.bal)+'</div></div><button class="btn ghost sm" data-act="sync" data-id="'+b.id+'">Sincronizar</button><button class="btn ghost sm" data-act="disconnect" data-id="'+b.id+'">Desconectar</button></li>'}).join('')+'</ul><p class="muted" style="margin:10px 0 0;font-size:13px">Ao desconectar, os lançamentos já importados continuam no app.</p></div>':'';
+ return head+conn+'<div class="card"><h2>Escolha seu banco</h2><div class="bgrid">'+BANKS.map(function(b){return'<button class="bk" data-act="pickbank" data-id="'+b.id+'"'+(have[b.id]?' disabled':'')+'><span class="ico">'+esc(b.n.charAt(0))+'</span><span>'+esc(b.n)+(have[b.id]?'<br><small class="muted">Conectado</small>':'')+'</span></button>'}).join('')+'</div></div>'}
+function countUp(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.querySelectorAll('[data-n]').forEach(function(el){
+  var to=parseFloat(el.dataset.n),t0=performance.now(),dur=850;
+  function step(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=brl(to*e);if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step)})}
+function leave(b,fn){var r=b.closest('.row,.card');if(r){r.classList.add('out');setTimeout(fn,220)}else fn()}
+var app=document.getElementById('app');
+app.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;
+ var a=b.dataset.act,id=b.dataset.id;
+ if(a==='refazer'){if(b.dataset.ok)tutorial();else{b.dataset.ok=1;b.textContent='Toque de novo: ao concluir, os dados atuais são apagados'}}
+ else if(a==='clear'){S={demo:false,banks:[],tx:[],ev:[],goals:[]};save();rerender()}
+ else if(a==='analyze')analyze();
+ else if(a==='kind'){kind=b.dataset.k;rerender()}
+ else if(a==='deltx'){leave(b,function(){S.tx=S.tx.filter(function(x){return x.id!==id});save();rerender()})}
+ else if(a==='delev'){leave(b,function(){S.ev=S.ev.filter(function(x){return x.id!==id});save();rerender()})}
+ else if(a==='delgoal'){leave(b,function(){S.goals=S.goals.filter(function(x){return x.id!==id});save();rerender()})}
+ else if(a==='toggle'){var on=false;S.ev.forEach(function(x){if(x.id===id){x.done=!x.done;on=x.done}});save();b.setAttribute('aria-pressed',on?'true':'false');var rw=b.closest('.row');if(rw)rw.classList.toggle('done',on);b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
+ else if(a==='chip'){send(b.dataset.t)}
+ else if(a==='pickbank'){bk={step:'consent',bank:id};rerender()}
+ else if(a==='bkback'){bk={step:'list'};rerender()}
+ else if(a==='authorize'){var bid=bk.bank;bk={step:'connecting',bank:bid};rerender();setTimeout(function(){
+   S.banks.push({id:bid,name:bankName(bid),bal:rnd(900,6100),last:new Date().toISOString()});
+   var nt=simImport(bid,10,25);nt.push({id:uid(),d:off(-3),t:'Pix recebido',v:rnd(150,600),k:'in',c:'Renda',b:bid});
+   S.tx=S.tx.concat(nt);save();bk={step:'done',bank:bid,count:nt.length};rerender()},1900)}
+ else if(a==='bkdone'){bk={step:'list'};location.hash='#financas'}
+ else if(a==='disconnect'){leave(b,function(){S.banks=S.banks.filter(function(x){return x.id!==id});save();rerender()})}
+ else if(a==='sync'){S.tx=S.tx.concat(simImport(id,2,2));S.banks.forEach(function(x){if(x.id===id)x.last=new Date().toISOString()});save();rerender()}});
+app.addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target,id=f.id;
+ if(id==='f-tx'){var v=num(document.getElementById('tx-v').value);if(!(v>0)){document.getElementById('tx-v').focus();return}
+  S.tx.push({id:uid(),d:document.getElementById('tx-d').value||today(),t:document.getElementById('tx-t').value.trim(),v:v,k:kind,c:kind==='in'?'Renda':document.getElementById('tx-c').value});save();fresh=S.tx[S.tx.length-1].id;rerender();fresh=''}
+ else if(id==='f-ev'){var ev=num(document.getElementById('ev-v').value);
+  S.ev.push({id:uid(),d:document.getElementById('ev-d').value,h:document.getElementById('ev-h').value,t:document.getElementById('ev-t').value.trim(),k:document.getElementById('ev-k').value,v:isNaN(ev)?0:ev,done:false});save();fresh=S.ev[S.ev.length-1].id;rerender();fresh=''}
+ else if(id==='f-goal'){var t=num(document.getElementById('g-t').value),s=num(document.getElementById('g-s').value);if(!(t>0)){document.getElementById('g-t').focus();return}
+  S.goals.push({id:uid(),n:document.getElementById('g-n').value.trim(),target:t,saved:isNaN(s)?0:s});save();rerender()}
+ else if(id==='f-chat'){var i=document.getElementById('chat-in'),tx=i.value;i.value='';send(tx)}
+ else if(f.dataset.goal){var a=num(f.querySelector('input').value);if(!(a>0))return;S.goals.forEach(function(g){if(g.id===f.dataset.goal)g.saved+=a});save();rerender()}});
+window.addEventListener('hashchange',function(){if(route()!=='bancos'&&bk.step!=='connecting')bk={step:'list'};rerender(true);window.scrollTo(0,0)});
+
+/* ---------- tutorial de primeiro acesso ---------- */
+function saldo(){return S.tx.reduce(function(t,x){return x.ob?t:t+(x.k==='in'?x.v:-x.v)},S.saldoBase||0)}
+var GASTOS=[['Aluguel ou prestação','Moradia'],['Luz, água e internet','Moradia'],['Mercado','Mercado'],['Transporte','Transporte'],['Alimentação fora','Alimentação'],['Saúde','Saúde'],['Lazer e assinaturas','Lazer'],['Outras despesas','Outros']];
+function tutorial(){
+ function campo(id,l,modo){return'<label style="display:block;margin:0 0 10px">'+l+'<input id="'+id+'" '+(modo==='t'?'maxlength="60"':'inputmode="decimal" placeholder="0,00"')+'></label>'}
+ var passos=[['Vamos começar','Quanto de saldo você tem agora?',campo('o-saldo','Saldo atual (R$)')],
+  ['Sua renda','Quanto você recebe por mês?',campo('o-renda','Renda mensal (R$)')],
+  ['Despesas do mês','Preencha só o que tiver.',GASTOS.map(function(g,i){return campo('o-g'+i,g[0]+' (R$)')}).join('')],
+  ['Uma meta','Quer juntar dinheiro para algo? É opcional.',campo('o-meta','Para quê?','t')+campo('o-alvo','Quanto precisa? (R$)')]];
+ var n=0,el=document.createElement('div');
+ el.id='ob';
+ var logo=document.querySelector('.brand svg').outerHTML.replace('<svg ','<svg class="logo" ');
+ el.innerHTML=''+logo+'<p class="nome">Hilex</p><form novalidate><div class="prog"><i></i></div>'+passos.map(function(p,i){return'<div data-p="'+i+'"><p class="lbl">Passo '+(i+1)+' de '+passos.length+'</p><h2>'+p[0]+'</h2><p class="muted" style="margin:0 0 14px">'+p[1]+'</p>'+p[2]+'</div>'}).join('')+'<p class="muted" role="alert"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit"></button><button class="btn ghost" type="button" data-v>Voltar</button><button class="btn ghost" type="button" data-s>'+(S.onboarded?'Cancelar':'Pular por agora')+'</button></div></form>';
+ document.body.appendChild(el);
+ var q=function(s){return el.querySelector(s)},val=function(id){var v=num(q('#'+id).value);return isNaN(v)?0:v};
+ function mostra(){q('.prog i').style.width=(n+1)/passos.length*100+'%';el.querySelectorAll('[data-p]').forEach(function(d,i){d.hidden=i!==n});q('[data-v]').hidden=!n;q('[type=submit]').textContent=n===passos.length-1?'Concluir':'Continuar';q('[role=alert]').textContent='';el.scrollTop=0}
+ function fim(pulou){
+  S={demo:false,onboarded:true,banks:[],tx:[],ev:[],goals:[],saldoBase:0};
+  if(!pulou){S.saldoBase=val('o-saldo');
+   var add=function(t,v,k,c){if(v>0)S.tx.push({id:uid(),d:today(),t:t,v:v,k:k,c:c,ob:1})};
+   add('Renda mensal',val('o-renda'),'in','Renda');
+   GASTOS.forEach(function(g,i){add(g[0],val('o-g'+i),'out',g[1])});
+   if(val('o-alvo')>0)S.goals.push({id:uid(),n:q('#o-meta').value.trim()||'Minha meta',target:val('o-alvo'),saved:0})}
+  save();el.remove();rerender(true)}
+ q('form').addEventListener('submit',function(e){e.preventDefault();
+  var ruim=[].some.call(el.querySelectorAll('[data-p="'+n+'"] input[inputmode]'),function(i){return i.value.trim()&&!(num(i.value)>=0)});
+  if(ruim){q('[role=alert]').textContent='Use só números positivos, como 1.500,00.';return}
+  if(n<passos.length-1){n++;mostra()}else fim()});
+ q('[data-v]').onclick=function(){n--;mostra()};q('[data-s]').onclick=function(){if(S.onboarded)el.remove();else fim(true)};
+ mostra()}
+rerender(true);initSample();
+if(!S.onboarded&&(S.demo||(!S.tx.length&&!S.ev.length&&!S.goals.length)))tutorial();
+})();
+</script>
+
+</body></html>
